@@ -52,7 +52,7 @@ func main() {
 
 // TODO: Refactor this to internal
 func openDB(connector string) (*sql.DB, error) {
-	db, err := sql.Open("mysql", connector)
+	db, err := sql.Open("postgres", connector)
 	if err != nil {
 		return nil, err
 	}

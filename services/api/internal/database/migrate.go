@@ -19,7 +19,7 @@ var migrationsFS embed.FS
 func Migrate(db *sql.DB) error {
 	goose.SetBaseFS(migrationsFS)
 
-	if err := goose.SetDialect("mysql"); err != nil {
+	if err := goose.SetDialect("postgres"); err != nil {
 		return err
 	}
 

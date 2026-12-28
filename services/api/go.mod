@@ -5,6 +5,7 @@ go 1.27.1
 require (
 	github.com/go-sql-driver/mysql v1.10.1
 	github.com/joho/godotenv v1.5.1
+	github.com/lib/pq v1.12.3
 	github.com/pressly/goose/v3 v3.30.0
 )
 

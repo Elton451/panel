@@ -6,6 +6,8 @@ import (
 
 	"github.com/elton451/panel-monorepo/services/api/internal/config"
 	databaseInternal "github.com/elton451/panel-monorepo/services/api/internal/database"
+
+	_ "github.com/lib/pq"
 )
 
 func main() {
@@ -19,12 +21,15 @@ func main() {
 		log.Fatal("Error connecting to database", err)
 	}
 
-	databaseInternal.Migrate(db)
+	err = databaseInternal.Migrate(db)
+	if err != nil {
+		log.Fatal("Error migrating: ", err)
+	}
 }
 
 // TODO: Refactor this to internal -> check other server main.go
 func openDB(connector string) (*sql.DB, error) {
-	db, err := sql.Open("mysql", connector)
+	db, err := sql.Open("postgres", connector)
 	if err != nil {
 		return nil, err
 	}
